@@ -1,0 +1,4 @@
+"C:\iverilog\bin\iverilog.exe" -o sim.out tb/elevator_tb.v src/door_control.v src/elevator_controller.v src/fsm.v src/motor_control.v
+
+
+"C:\iverilog\bin\vvp.exe" sim.out

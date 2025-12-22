@@ -11,8 +11,9 @@ module elevator_controller(
 );
 
     wire [3:0] pending_requests;
-    wire       move_up, move_down;
+    wire       move_up_cmd, move_down_cmd; // from FSM
     wire       door_cmd;
+    wire       move_up_eff, move_down_eff; // gated by door status
 
     // FSM handles request logic + movement decisions
     elevator_fsm fsm_unit(
@@ -23,16 +24,20 @@ module elevator_controller(
         .call_down(call_down),
         .current_floor(current_floor),
         .door_cmd(door_cmd),
-        .move_up(move_up),
-        .move_down(move_down)
+        .move_up(move_up_cmd),
+        .move_down(move_down_cmd)
     );
+
+    // Prevent movement while doors are open: start only after doors close
+    assign move_up_eff   = move_up_cmd   & ~door_open;
+    assign move_down_eff = move_down_cmd & ~door_open;
 
     // Motor controller
     motor_control motor_unit(
         .clk(clk),
         .reset(reset),
-        .move_up(move_up),
-        .move_down(move_down),
+        .move_up(move_up_eff),
+        .move_down(move_down_eff),
         .motor_up(motor_up),
         .motor_down(motor_down),
         .current_floor(current_floor)

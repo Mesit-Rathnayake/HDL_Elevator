@@ -15,7 +15,7 @@ module door_control(
         else begin
             if (door_cmd) begin
                 door_open <= 1;
-                timer <= 20;     // door stays open
+                timer <= 20;     // door stays open for 20s
             end
             else if (timer > 0) begin
                 timer <= timer - 1;

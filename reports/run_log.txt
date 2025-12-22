@@ -1,0 +1,93 @@
+Elevator Simulation Log
+=================================
+
+
+--- Scenario A: Ground passenger requests Top (F4) ---
+[t=75000] Inside requests: F4 
+[t=105000] Moving UP
+
+--- Scenario B: F3 presses DOWN; will board at F3 ---\n[t=275000] Floor DOWN calls: F3 
+[t=605000] Arrived at Floor 2
+[t=1115000] Arrived at Floor 3
+
+--- Scenario B: Passenger at F3 boards, requests Ground (F1) ---
+[t=1135000] Inside requests: F1 F4 
+[t=1135000] Stopped
+[t=1135000] Door OPEN at Floor 3
+[t=1345000] Door CLOSE at Floor 3
+[t=1355000] Moving UP
+[t=1855000] Arrived at Floor 4
+[t=1875000] Stopped
+[t=1875000] Door OPEN at Floor 4
+[t=2085000] Door CLOSE at Floor 4
+[t=2095000] Moving DOWN
+[t=2595000] Arrived at Floor 3
+[t=2775000] Inside requests: none
+[t=2775000] Floor DOWN calls: none
+
+--- Scenario C: Multi-stop UP (F2 & F4) ---
+[t=3075000] Inside requests: F2 F4 
+[t=3105000] Moving UP
+[t=3105000] Arrived at Floor 4
+[t=3125000] Stopped
+[t=3125000] Door OPEN at Floor 4
+[t=3335000] Door CLOSE at Floor 4
+[t=3345000] Moving DOWN
+[t=3845000] Arrived at Floor 3
+[t=4355000] Arrived at Floor 2
+[t=4375000] Stopped
+[t=4375000] Door OPEN at Floor 2
+[t=4585000] Door CLOSE at Floor 2
+[t=4595000] Moving DOWN
+[t=5095000] Arrived at Floor 1
+[t=5115000] Stopped
+[t=5115000] Door OPEN at Floor 1
+[t=5325000] Door CLOSE at Floor 1
+[t=5575000] Inside requests: none
+
+--- Scenario D: Multi-stop DOWN (F4 & F2 -> Ground) ---
+[t=5875000] Inside requests: F1 
+[t=5875000] Floor DOWN calls: F2 F4 
+[t=5905000] Door OPEN at Floor 1
+[t=6115000] Door CLOSE at Floor 1
+[t=6125000] Moving UP
+[t=6625000] Arrived at Floor 2
+[t=6645000] Stopped
+[t=6645000] Door OPEN at Floor 2
+[t=6855000] Door CLOSE at Floor 2
+[t=6865000] Moving UP
+[t=7365000] Arrived at Floor 3
+[t=7875000] Arrived at Floor 4
+[t=7895000] Stopped
+[t=7895000] Door OPEN at Floor 4
+[t=8105000] Door CLOSE at Floor 4
+[t=8875000] Inside requests: none
+[t=8875000] Floor DOWN calls: none
+
+--- Scenario E: Mixed (F2 UP, F4 DOWN, inside F3) ---
+[t=9175000] Inside requests: F3 
+[t=9175000] Floor UP calls: F2 
+[t=9175000] Floor DOWN calls: F4 
+[t=9205000] Door OPEN at Floor 4
+[t=9415000] Door CLOSE at Floor 4
+[t=9425000] Moving DOWN
+[t=9925000] Arrived at Floor 3
+[t=9945000] Stopped
+[t=9945000] Door OPEN at Floor 3
+[t=10155000] Door CLOSE at Floor 3
+[t=10165000] Moving DOWN
+[t=10665000] Arrived at Floor 2
+[t=10685000] Stopped
+[t=10685000] Door OPEN at Floor 2
+[t=10895000] Door CLOSE at Floor 2
+[t=12175000] Inside requests: none
+[t=12175000] Floor UP calls: none
+[t=12175000] Floor DOWN calls: none
+
+--- Scenario F: Idle (no requests) ---
+
+Summary:
+  Floors visited (steps): 13
+  Doors opened: 11
+  Moves UP: 5
+  Moves DOWN: 5
